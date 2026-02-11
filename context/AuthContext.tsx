@@ -91,24 +91,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
-  const getUserById = async (id: string) => {
-    try {
-      // First check if it's the current user
-      if (user?.id === id) return user;
-      
-      // Otherwise fetch from backend
-      const response = await userApi.getUserProfile(id);
-      
-      if (response.error) {
-        console.error('Failed to fetch user:', response.error);
-        return null;
-      }
-      
-      return response.data || null;
-    } catch (error) {
-      console.error('Error fetching user:', error);
-      return null;
-    }
+  const getUserById = (id: string) => {
+    // Check if it's the current user
+    if (user?.id === id) return user;
+    
+    // For now, return undefined for other users
+    // In a real app, you'd fetch from backend or maintain a cache
+    return undefined;
   };
 
   return (

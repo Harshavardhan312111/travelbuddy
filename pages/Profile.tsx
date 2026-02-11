@@ -9,10 +9,24 @@ const Profile: React.FC = () => {
     name: user?.name || '',
     budget: user?.budget || 30000,
     bio: user?.bio || '',
-    interests: user?.interests.join(', ') || '',
-    travelStyle: user?.travelStyle.join(', ') || '',
+    interests: user?.interests?.join(', ') || '',
+    travelStyle: user?.travelStyle?.join(', ') || '',
     profilePic: user?.profilePic || ''
   });
+
+  // Update form data when user changes
+  React.useEffect(() => {
+    if (user) {
+      setFormData({
+        name: user.name || '',
+        budget: user.budget || 30000,
+        bio: user.bio || '',
+        interests: user.interests?.join(', ') || '',
+        travelStyle: user.travelStyle?.join(', ') || '',
+        profilePic: user.profilePic || ''
+      });
+    }
+  }, [user]);
 
   const handlePhotoClick = () => {
     fileInputRef.current?.click();
@@ -42,6 +56,17 @@ const Profile: React.FC = () => {
     });
     alert('Profile updated successfully!');
   };
+
+  // Show loading state if user is not available
+  if (!user) {
+    return (
+      <div className="max-w-5xl mx-auto px-4 py-12 md:py-16">
+        <div className="text-center py-20">
+          <p className="text-slate-500">Loading profile...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-12 md:py-16">

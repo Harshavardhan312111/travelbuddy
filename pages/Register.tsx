@@ -22,6 +22,7 @@ const Register: React.FC = () => {
       await register({
         name: formData.name,
         email: formData.email,
+        password: formData.password,
         budget: Number(formData.budget),
         interests: formData.interests.split(',').map(i => i.trim()).filter(i => i),
         travelStyle: formData.travelStyle.split(',').map(s => s.trim()).filter(s => s)
